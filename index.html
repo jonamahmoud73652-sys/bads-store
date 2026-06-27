@@ -9,7 +9,6 @@
     <!-- ===== FIREBASE (Realtime Database) ===== -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js" defer></script>
 
     <style>
         :root {
@@ -429,6 +428,130 @@
         }
         .pp-thumb, .img-box, .pp-main-img-wrap { pointer-events: auto; }
 
+        /* ===================================================== */
+        /* ===== ADMIN PAGE ===== */
+        /* ===================================================== */
+        #admin-page {
+            display: none;
+            min-height: 100vh;
+            background: #0f0a1a;
+            padding: 100px 20px 60px;
+        }
+        #admin-page.open { display: block; }
+
+        .admin-wrap { max-width: 900px; margin: 0 auto; }
+
+        .admin-login-box {
+            max-width: 360px; margin: 80px auto;
+            background: #1a1430; border: 1px solid #2a2245;
+            border-radius: 20px; padding: 32px 28px;
+            text-align: center;
+        }
+        .admin-login-box h2 {
+            font-family: 'Cormorant Garamond', serif; color: white;
+            font-size: 1.6rem; margin-bottom: 18px;
+        }
+        .admin-login-box input {
+            width: 100%; padding: 13px; border-radius: 10px;
+            border: 1px solid #3a3160; background: #221a3d; color: white;
+            outline: none; margin-bottom: 14px; font-family: inherit;
+        }
+        .admin-login-box input:focus { border-color: var(--purple-mid); }
+        .admin-login-box button {
+            width: 100%; padding: 13px; border-radius: 10px; border: none;
+            background: var(--purple-mid); color: white; font-weight: 700;
+            cursor: pointer; transition: 0.2s;
+        }
+        .admin-login-box button:hover { background: var(--purple-deep); }
+        .admin-login-error { color: #ff6b6b; font-size: 0.82rem; margin-top: 10px; display: none; }
+
+        .admin-header-row {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 28px; flex-wrap: wrap; gap: 12px;
+        }
+        .admin-header-row h1 {
+            font-family: 'Cormorant Garamond', serif; color: white; font-size: 2rem;
+        }
+        .admin-logout-btn, .admin-home-btn {
+            background: #221a3d; color: #ddd; border: 1px solid #3a3160;
+            padding: 9px 18px; border-radius: 50px; cursor: pointer;
+            font-size: 0.8rem; font-weight: 600; transition: 0.2s;
+        }
+        .admin-logout-btn:hover, .admin-home-btn:hover { background: var(--purple-mid); color: white; }
+        .admin-header-actions { display: flex; gap: 10px; }
+
+        .admin-add-form {
+            background: #1a1430; border: 1px solid #2a2245; border-radius: 18px;
+            padding: 22px; margin-bottom: 32px;
+        }
+        .admin-add-form h3 {
+            color: white; font-size: 1rem; margin-bottom: 16px;
+            font-weight: 700; display: flex; align-items: center; gap: 8px;
+        }
+        .admin-form-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+        }
+        .admin-form-grid .full-width { grid-column: 1 / -1; }
+        .admin-field label {
+            display: block; color: #aaa; font-size: 0.75rem; margin-bottom: 5px;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .admin-field input, .admin-field select {
+            width: 100%; padding: 11px; border-radius: 9px;
+            border: 1px solid #3a3160; background: #221a3d; color: white;
+            outline: none; font-family: inherit; font-size: 0.9rem;
+        }
+        .admin-field input:focus, .admin-field select:focus { border-color: var(--purple-mid); }
+        .admin-field small { color: #777; font-size: 0.7rem; display: block; margin-top: 4px; }
+
+        .admin-submit-btn {
+            margin-top: 16px; width: 100%; padding: 13px; border-radius: 10px;
+            border: none; background: var(--purple-mid); color: white;
+            font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 0.95rem;
+        }
+        .admin-submit-btn:hover { background: var(--purple-deep); }
+
+        .admin-products-list { display: flex; flex-direction: column; gap: 12px; }
+
+        .admin-product-row {
+            background: #1a1430; border: 1px solid #2a2245; border-radius: 16px;
+            padding: 14px 16px; display: flex; align-items: center; gap: 14px;
+            flex-wrap: wrap;
+        }
+        .admin-product-row img {
+            width: 56px; height: 56px; border-radius: 10px; object-fit: contain;
+            background: #221a3d; flex-shrink: 0;
+        }
+        .admin-product-info { flex: 1; min-width: 140px; }
+        .admin-product-info .name { color: white; font-weight: 600; font-size: 0.9rem; }
+        .admin-product-info .sub { color: #888; font-size: 0.75rem; margin-top: 2px; }
+
+        .admin-stock-controls {
+            display: flex; align-items: center; gap: 8px;
+            background: #221a3d; border-radius: 10px; padding: 4px;
+        }
+        .admin-stock-controls button {
+            width: 28px; height: 28px; border-radius: 7px; border: none;
+            background: #3a3160; color: white; cursor: pointer; font-size: 1rem;
+        }
+        .admin-stock-controls button:hover { background: var(--purple-mid); }
+        .admin-stock-controls input {
+            width: 48px; text-align: center; background: transparent; border: none;
+            color: white; font-weight: 700; font-size: 0.95rem; outline: none;
+        }
+
+        .admin-row-actions { display: flex; gap: 8px; }
+        .admin-edit-btn, .admin-delete-btn {
+            padding: 7px 14px; border-radius: 8px; border: none; cursor: pointer;
+            font-size: 0.78rem; font-weight: 600; transition: 0.2s;
+        }
+        .admin-edit-btn { background: #2a2245; color: #ccc; }
+        .admin-edit-btn:hover { background: var(--purple-mid); color: white; }
+        .admin-delete-btn { background: rgba(220,60,60,0.15); color: #ff6b6b; }
+        .admin-delete-btn:hover { background: #dc3c3c; color: white; }
+
+        .admin-empty-msg { color: #777; text-align: center; padding: 30px; }
+
         /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
             header { padding: 0 16px; height: 64px; }
@@ -463,12 +586,27 @@
             .pp-price { font-size: 1.6rem; }
             .pp-thumb { width: 56px; height: 56px; }
             .pp-nav-arrow { width: 36px; height: 36px; font-size: 1.1rem; }
+
+            /* Admin mobile */
+            #admin-page { padding: 84px 12px 40px; }
+            .admin-form-grid { grid-template-columns: 1fr; }
+            .admin-product-row { flex-direction: column; align-items: stretch; }
+            .admin-row-actions { justify-content: flex-end; }
         }
     </style>
 </head>
 <body>
 
     <div class="scroll-bar" id="scrollBar"></div>
+
+    <div id="offline-banner" style="
+        display:none; position:fixed; top:0; left:0; right:0; z-index:10000;
+        background:#fff3cd; color:#7a5c00; text-align:center;
+        font-size:0.78rem; padding:7px 10px; font-weight:600;
+        border-bottom:1px solid #ffe69c;
+    ">
+        ⚠️ وضع تجريبي محلي — التعديلات مش هتتحفظ بشكل دائم لحد ما يتم ربط Firebase
+    </div>
 
     <header>
         <div class="logo" onclick="goHome()">MAGIC STORE</div>
@@ -577,22 +715,10 @@
                 </div>
 
                 <button class="pp-add-btn" id="pp-add-btn">Add to Cart</button>
-                <button class="pp-buy-btn" id="pp-buy-btn">Buy Now  WhatsApp 💬</button>
+                <button class="pp-buy-btn" id="pp-buy-btn">Buy Now via WhatsApp 💬</button>
 
                 <div class="pp-trust-box">
-                    <div>✅ <span>"Handmade with Care. Designed for Life."
-
-100% Premium Natural Cotton.
-
-Eco-friendly, lightweight, and highly
-
-durable.
-
- Thoughtfully handcrafted, stitch by stitch,
-
-to elevate your everyday look.
-
-</span></div>
+                    <div>✅ <span>Handmade with care</span></div>
                     <div>📦 <span>Ships within 2–4 business days</span></div>
                     <div>💬 <span>Order confirmation over WhatsApp</span></div>
                 </div>
@@ -601,6 +727,74 @@ to elevate your everyday look.
 
         <h2 class="pp-related-title">You might also like</h2>
         <div class="product-grid" id="pp-related-grid"></div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- ===== ADMIN PAGE (إدارة المخزون والمنتجات) ===== -->
+    <!-- ===================================================== -->
+    <div id="admin-page">
+        <div class="admin-wrap">
+
+            <!-- Login -->
+            <div class="admin-login-box" id="admin-login-box">
+                <h2>🔒 Admin Login</h2>
+                <input type="password" id="admin-password-input" placeholder="Password">
+                <button id="admin-login-btn">Login</button>
+                <div class="admin-login-error" id="admin-login-error">باسوورد غلط، حاولي تاني</div>
+            </div>
+
+            <!-- Dashboard (hidden until login) -->
+            <div id="admin-dashboard" style="display:none;">
+                <div class="admin-header-row">
+                    <h1>📦 Manage Products</h1>
+                    <div class="admin-header-actions">
+                        <button class="admin-home-btn" onclick="goHome()">← Shop</button>
+                        <button class="admin-logout-btn" id="admin-logout-btn">Logout</button>
+                    </div>
+                </div>
+
+                <!-- Add / Edit form -->
+                <div class="admin-add-form">
+                    <h3 id="admin-form-title">➕ Add New Product</h3>
+                    <input type="hidden" id="admin-edit-id" value="">
+                    <div class="admin-form-grid">
+                        <div class="admin-field full-width">
+                            <label>Product Name</label>
+                            <input type="text" id="admin-f-name" placeholder="e.g. Sunset Dream">
+                        </div>
+                        <div class="admin-field">
+                            <label>Price (EGP)</label>
+                            <input type="number" id="admin-f-price" placeholder="200">
+                        </div>
+                        <div class="admin-field">
+                            <label>Category</label>
+                            <select id="admin-f-category">
+                                <option value="tote">Tote Bag</option>
+                                <option value="laptop">Laptop Bag</option>
+                            </select>
+                        </div>
+                        <div class="admin-field">
+                            <label>Initial Stock</label>
+                            <input type="number" id="admin-f-stock" placeholder="3" min="0">
+                        </div>
+                        <div class="admin-field">
+                            <label>Image 1 filename</label>
+                            <input type="text" id="admin-f-img1" placeholder="bag8.png">
+                        </div>
+                        <div class="admin-field full-width">
+                            <label>Image 2 filename (optional)</label>
+                            <input type="text" id="admin-f-img2" placeholder="bag8b.png">
+                            <small>ارفعي الصور على GitHub في فولدر images الأول، وبعدين اكتبي اسم الملف هنا بس</small>
+                        </div>
+                    </div>
+                    <button class="admin-submit-btn" id="admin-submit-btn">Add Product</button>
+                </div>
+
+                <!-- Products list -->
+                <div class="admin-products-list" id="admin-products-list"></div>
+            </div>
+
+        </div>
     </div>
 
     <!-- Cart Modal -->
@@ -640,78 +834,103 @@ to elevate your everyday look.
            Project settings -> General -> Your apps -> SDK setup and configuration -> Config
            ========================================================= */
         const firebaseConfig = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-            databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_PROJECT_ID.appspot.com",
-            messagingSenderId: "YOUR_SENDER_ID",
-            appId: "YOUR_APP_ID"
+            apiKey: "AIzaSyC1fqVmQ-RLPhLPliS5tc0ghufCYfkT684",
+            authDomain: "magic-store-d050a.firebaseapp.com",
+            databaseURL: "https://magic-store-d050a-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "magic-store-d050a",
+            storageBucket: "magic-store-d050a.firebasestorage.app",
+            messagingSenderId: "15210264803",
+            appId: "1:15210264803:web:9922c1f49bea4176176dd6"
         };
 
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.database();
+        // لو الـ config لسه placeholder (مش متظبط)، الموقع هيشتغل بوضع محلي
+        // (offline mode) باستخدام بيانات SEED_PRODUCTS، عشان الشنط تفضل ظاهرة
+        // وتشتغل عادي، لحد ما يتم ربط Firebase حقيقي.
+        const FIREBASE_CONFIGURED = firebaseConfig.apiKey !== "YOUR_API_KEY"
+            && firebaseConfig.projectId !== "YOUR_PROJECT_ID";
+
+        let db = null;
+        if (FIREBASE_CONFIGURED) {
+            try {
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.database();
+            } catch (err) {
+                console.error('Firebase init failed, falling back to offline mode:', err);
+                db = null;
+            }
+        } else {
+            console.warn('⚠️ Firebase غير متظبط — الموقع شغال بوضع محلي مؤقت (offline mode). راجعي الـ firebaseConfig.');
+        }
 
         /* =========================================================
-           ===== PRODUCT DATA =====
-           ده مصدر الحقيقة الوحيد للمنتجات. الستوك الابتدائي هنا
-           بيتزرع في Firebase أول مرة بس (لو مكنش موجود)،
-           وبعد كده Firebase هو المتحكم الحقيقي في الستوك.
+           ===== ADMIN PASSWORD =====
+           غيّري الباسوورد ده لأي حاجة سرية تختاريها
            ========================================================= */
-        const PRODUCTS = [
+        const ADMIN_PASSWORD = "magic2026";
+
+        /* =========================================================
+           ===== SEED PRODUCT DATA =====
+           ده بيتزرع في Firebase أول مرة بس (لو قاعدة البيانات فاضية).
+           بعد كده Firebase هو مصدر الحقيقة الوحيد للمنتجات والستوك،
+           وأي تعديل أو إضافة بيتم من صفحة /#admin.
+           ========================================================= */
+        const SEED_PRODUCTS = [
             {
                 id: 'bag1', category: 'tote',
                 name: 'Twinkling Watermelon',
                 price: 200,
                 images: ['images/bag1.png', 'images/bag1b.png'],
-                initialStock: 0
+                stock: 0
             },
             {
                 id: 'bag2', category: 'tote',
                 name: 'Extraordinary',
                 price: 200,
                 images: ['images/bag2.png', 'images/bag2b.png'],
-                initialStock: 0
+                stock: 0
             },
             {
                 id: 'bag3', category: 'tote',
-                name: 'Twinkling Watermelon ',
+                name: 'Twinkling Watermelon (2)',
                 price: 200,
                 images: ['images/bag3.png', 'images/bag3b.png'],
-                initialStock: 2
+                stock: 2
             },
             {
                 id: 'bag4', category: 'tote',
                 name: 'College Girl',
                 price: 200,
                 images: ['images/bag4.png', 'images/bag4b.png'],
-                initialStock: 1
+                stock: 1
             },
             {
                 id: 'bag5', category: 'tote',
                 name: 'Skuna',
                 price: 200,
                 images: ['images/bag5.png', 'images/bag5b.png'],
-                initialStock: 2
+                stock: 2
             },
             {
                 id: 'bag6', category: 'laptop',
-                name: 'Twinkling Watermelon ',
+                name: 'Twinkling Watermelon (Laptop)',
                 price: 350,
                 images: ['images/bag6.png', 'images/bag6b.png'],
-                initialStock: 3
+                stock: 3
             },
             {
                 id: 'bag7', category: 'laptop',
                 name: 'Toothless',
                 price: 350,
                 images: ['images/bag7.png', 'images/bag7b.png'],
-                initialStock: 2
+                stock: 2
             }
         ];
 
-        // live stock cache, kept in sync with Firebase in real time
+        // Live products array — populated entirely from Firebase ('products' node)
+        let PRODUCTS = [];
+        // live stock cache, derived from PRODUCTS for quick lookup
         const liveStock = {};
+
 
         // ===== HAMBURGER MENU =====
         const hamburger = document.getElementById('hamburger');
@@ -834,10 +1053,7 @@ to elevate your everyday look.
 
             // Deduct stock in Firebase for everyone
             cart.forEach(item => {
-                db.ref('stock/' + item.id).transaction(current => {
-                    const cur = (current === null) ? 0 : current;
-                    return Math.max(0, cur - item.qty);
-                });
+                deductStock(item.id, item.qty);
             });
 
             const myNumber = '201004262710';
@@ -946,6 +1162,7 @@ to elevate your everyday look.
             ppQty = 1;
 
             homeView.style.display = 'none';
+            adminPage.classList.remove('open');
             productPage.classList.add('open');
             window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
 
@@ -959,6 +1176,7 @@ to elevate your everyday look.
         function goHome(pushHash = true) {
             ppCurrentProduct = null;
             productPage.classList.remove('open');
+            adminPage.classList.remove('open');
             homeView.style.display = '';
             if (pushHash) {
                 history.pushState({}, '', window.location.pathname);
@@ -1065,7 +1283,9 @@ to elevate your everyday look.
         // Browser back/forward support
         window.addEventListener('popstate', () => {
             const hash = window.location.hash;
-            if (hash.startsWith('#product-')) {
+            if (hash === '#admin') {
+                openAdminPage(false);
+            } else if (hash.startsWith('#product-')) {
                 const id = hash.replace('#product-', '');
                 openProductPage(id, false);
             } else {
@@ -1101,62 +1321,359 @@ to elevate your everyday look.
         };
 
         // =========================================================
-        // ===== FIREBASE: seed initial stock + live sync =====
+        // ===== FIREBASE: seed products + live sync =====
+        // (مع وضع محلي offline لما الـ Firebase مش متظبط بعد)
         // =========================================================
-        function seedInitialStockIfNeeded() {
-            PRODUCTS.forEach(p => {
-                const ref = db.ref('stock/' + p.id);
-                ref.once('value').then(snap => {
-                    if (!snap.exists()) {
-                        ref.set(p.initialStock);
-                    }
-                });
+        function productsObjectToArray(data) {
+            return Object.keys(data).map(id => ({
+                id,
+                name: data[id].name,
+                price: data[id].price,
+                category: data[id].category,
+                images: data[id].images || [],
+                stock: data[id].stock || 0
+            }));
+        }
+
+        function rerenderEverythingAfterDataChange(isFirstLoad) {
+            PRODUCTS.forEach(p => { liveStock[p.id] = p.stock; });
+
+            renderAllGrids();
+            if (ppCurrentProduct) {
+                const stillExists = PRODUCTS.find(p => p.id === ppCurrentProduct.id);
+                if (stillExists) { ppCurrentProduct = stillExists; renderProductPage(); }
+                else { goHome(); }
+            }
+            if (adminLoggedIn) renderAdminProductsList();
+
+            if (isFirstLoad) {
+                const hash = window.location.hash;
+                if (hash.startsWith('#product-') && !ppCurrentProduct) {
+                    const id = hash.replace('#product-', '');
+                    openProductPage(id, false);
+                }
+            }
+
+            let cartChanged = false;
+            cart.forEach(item => {
+                const max = stockOf(item.id);
+                if (item.qty > max) { item.qty = max; cartChanged = true; }
+            });
+            const before = cart.length;
+            cart = cart.filter(item => stockOf(item.id) > 0 && PRODUCTS.some(p => p.id === item.id));
+            if (cartChanged || cart.length !== before) updateCart();
+        }
+
+        // ----- ONLINE (Firebase) implementations -----
+        function seedProductsIfNeeded_online() {
+            const ref = db.ref('products');
+            ref.once('value').then(snap => {
+                if (!snap.exists()) {
+                    const obj = {};
+                    SEED_PRODUCTS.forEach(p => {
+                        obj[p.id] = {
+                            name: p.name, price: p.price, category: p.category,
+                            images: p.images, stock: p.stock
+                        };
+                    });
+                    ref.set(obj);
+                }
             });
         }
 
-        function listenToStock() {
-            db.ref('stock').on('value', snapshot => {
+        function listenToProducts_online() {
+            db.ref('products').on('value', snapshot => {
                 const data = snapshot.val() || {};
-                PRODUCTS.forEach(p => {
-                    liveStock[p.id] = data[p.id] !== undefined ? data[p.id] : p.initialStock;
-                });
-                // Re-render whatever is currently visible
-                renderAllGrids();
-                if (ppCurrentProduct) renderProductPage();
-                // Trim cart quantities that now exceed live stock
-                let cartChanged = false;
-                cart.forEach(item => {
-                    const max = stockOf(item.id);
-                    if (item.qty > max) { item.qty = max; cartChanged = true; }
-                });
-                cart = cart.filter(item => item.qty > 0);
-                if (cartChanged) updateCart();
+                const isFirstLoad = (PRODUCTS.length === 0);
+                PRODUCTS = productsObjectToArray(data);
+                rerenderEverythingAfterDataChange(isFirstLoad);
+            });
+        }
+
+        function stockUpdate_online(id, newStock) {
+            db.ref('products/' + id + '/stock').set(Math.max(0, newStock));
+        }
+        function deductStock_online(id, qty) {
+            db.ref('products/' + id + '/stock').transaction(current => {
+                const cur = (current === null) ? 0 : current;
+                return Math.max(0, cur - qty);
+            });
+        }
+        function addProduct_online(product) {
+            db.ref('products').push().set(product);
+        }
+        function updateProduct_online(id, product) {
+            db.ref('products/' + id).set(product);
+        }
+        function deleteProduct_online(id) {
+            db.ref('products/' + id).remove();
+        }
+
+        // ----- OFFLINE (local, in-memory) implementations -----
+        // بيشتغلوا بس لو الـ Firebase مش متظبط، عشان الموقع يفضل يشتغل
+        // ويعرض الشنط. التعديلات هنا بتتفقد لو عملتي refresh للصفحة.
+        let _offlineProductsObj = {};
+        let _offlineNextId = 1;
+
+        function seedProductsIfNeeded_offline() {
+            SEED_PRODUCTS.forEach(p => {
+                _offlineProductsObj[p.id] = {
+                    name: p.name, price: p.price, category: p.category,
+                    images: p.images, stock: p.stock
+                };
+            });
+        }
+
+        function listenToProducts_offline() {
+            const isFirstLoad = (PRODUCTS.length === 0);
+            PRODUCTS = productsObjectToArray(_offlineProductsObj);
+            rerenderEverythingAfterDataChange(isFirstLoad);
+        }
+
+        function stockUpdate_offline(id, newStock) {
+            if (_offlineProductsObj[id]) _offlineProductsObj[id].stock = Math.max(0, newStock);
+            listenToProducts_offline();
+        }
+        function deductStock_offline(id, qty) {
+            if (_offlineProductsObj[id]) {
+                _offlineProductsObj[id].stock = Math.max(0, (_offlineProductsObj[id].stock || 0) - qty);
+            }
+            listenToProducts_offline();
+        }
+        function addProduct_offline(product) {
+            const id = 'local' + (_offlineNextId++);
+            _offlineProductsObj[id] = product;
+            listenToProducts_offline();
+        }
+        function updateProduct_offline(id, product) {
+            _offlineProductsObj[id] = product;
+            listenToProducts_offline();
+        }
+        function deleteProduct_offline(id) {
+            delete _offlineProductsObj[id];
+            listenToProducts_offline();
+        }
+
+        // ----- Public functions used by the rest of the app -----
+        // بتوجّه تلقائياً للـ online لو Firebase متظبط، أو offline لو لأ
+        function seedProductsIfNeeded() {
+            return FIREBASE_CONFIGURED ? seedProductsIfNeeded_online() : seedProductsIfNeeded_offline();
+        }
+        function listenToProducts() {
+            return FIREBASE_CONFIGURED ? listenToProducts_online() : listenToProducts_offline();
+        }
+        function stockUpdate(id, newStock) {
+            return FIREBASE_CONFIGURED ? stockUpdate_online(id, newStock) : stockUpdate_offline(id, newStock);
+        }
+        function deductStock(id, qty) {
+            return FIREBASE_CONFIGURED ? deductStock_online(id, qty) : deductStock_offline(id, qty);
+        }
+        function addProduct(product) {
+            return FIREBASE_CONFIGURED ? addProduct_online(product) : addProduct_offline(product);
+        }
+        function updateProduct(id, product) {
+            return FIREBASE_CONFIGURED ? updateProduct_online(id, product) : updateProduct_offline(id, product);
+        }
+        function deleteProduct(id) {
+            return FIREBASE_CONFIGURED ? deleteProduct_online(id) : deleteProduct_offline(id);
+        }
+
+        // =========================================================
+        // ===== ADMIN PANEL =====
+        // =========================================================
+        let adminLoggedIn = (sessionStorage.getItem('magic_admin') === 'yes');
+        let adminEditingId = null;
+
+        const adminPage       = document.getElementById('admin-page');
+        const adminLoginBox   = document.getElementById('admin-login-box');
+        const adminDashboard  = document.getElementById('admin-dashboard');
+        const adminPwInput    = document.getElementById('admin-password-input');
+        const adminLoginBtn   = document.getElementById('admin-login-btn');
+        const adminLoginError = document.getElementById('admin-login-error');
+        const adminLogoutBtn  = document.getElementById('admin-logout-btn');
+        const adminProductsListEl = document.getElementById('admin-products-list');
+        const adminFormTitle  = document.getElementById('admin-form-title');
+        const adminSubmitBtn  = document.getElementById('admin-submit-btn');
+        const adminEditIdInput = document.getElementById('admin-edit-id');
+        const fName  = document.getElementById('admin-f-name');
+        const fPrice = document.getElementById('admin-f-price');
+        const fCategory = document.getElementById('admin-f-category');
+        const fStock = document.getElementById('admin-f-stock');
+        const fImg1  = document.getElementById('admin-f-img1');
+        const fImg2  = document.getElementById('admin-f-img2');
+
+        function openAdminPage(pushHash = true) {
+            homeView.style.display = 'none';
+            productPage.classList.remove('open');
+            adminPage.classList.add('open');
+            window.scrollTo({ top: 0, behavior: 'auto' });
+            if (pushHash) history.pushState({ admin: true }, '', '#admin');
+            refreshAdminView();
+        }
+
+        function refreshAdminView() {
+            if (adminLoggedIn) {
+                adminLoginBox.style.display = 'none';
+                adminDashboard.style.display = 'block';
+                renderAdminProductsList();
+            } else {
+                adminLoginBox.style.display = 'block';
+                adminDashboard.style.display = 'none';
+            }
+        }
+
+        adminLoginBtn.onclick = () => {
+            if (adminPwInput.value === ADMIN_PASSWORD) {
+                adminLoggedIn = true;
+                sessionStorage.setItem('magic_admin', 'yes');
+                adminLoginError.style.display = 'none';
+                adminPwInput.value = '';
+                refreshAdminView();
+            } else {
+                adminLoginError.style.display = 'block';
+            }
+        };
+        adminPwInput.addEventListener('keydown', e => { if (e.key === 'Enter') adminLoginBtn.click(); });
+
+        adminLogoutBtn.onclick = () => {
+            adminLoggedIn = false;
+            sessionStorage.removeItem('magic_admin');
+            refreshAdminView();
+        };
+
+        function resetAdminForm() {
+            adminEditingId = null;
+            adminEditIdInput.value = '';
+            adminFormTitle.textContent = '➕ Add New Product';
+            adminSubmitBtn.textContent = 'Add Product';
+            fName.value = ''; fPrice.value = ''; fStock.value = '';
+            fImg1.value = ''; fImg2.value = ''; fCategory.value = 'tote';
+        }
+
+        function fillAdminFormForEdit(product) {
+            adminEditingId = product.id;
+            adminEditIdInput.value = product.id;
+            adminFormTitle.textContent = '✏️ Editing: ' + product.name;
+            adminSubmitBtn.textContent = 'Save Changes';
+            fName.value = product.name;
+            fPrice.value = product.price;
+            fCategory.value = product.category;
+            fStock.value = product.stock;
+            fImg1.value = (product.images[0] || '').replace('images/', '');
+            fImg2.value = (product.images[1] || '').replace('images/', '');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        adminSubmitBtn.onclick = () => {
+            const name = fName.value.trim();
+            const price = parseInt(fPrice.value);
+            const category = fCategory.value;
+            const stock = parseInt(fStock.value);
+            let img1 = fImg1.value.trim();
+            let img2 = fImg2.value.trim();
+
+            if (!name || isNaN(price) || isNaN(stock) || !img1) {
+                alert('من فضلك املي اسم المنتج، السعر، الستوك، وصورة واحدة على الأقل');
+                return;
+            }
+            if (!img1.includes('/')) img1 = 'images/' + img1;
+            if (img2 && !img2.includes('/')) img2 = 'images/' + img2;
+
+            const images = img2 ? [img1, img2] : [img1];
+            const productData = { name, price, category, stock, images };
+
+            if (adminEditingId) {
+                updateProduct(adminEditingId, productData);
+            } else {
+                addProduct(productData);
+            }
+            resetAdminForm();
+        };
+
+        function renderAdminProductsList() {
+            adminProductsListEl.innerHTML = '';
+            if (PRODUCTS.length === 0) {
+                adminProductsListEl.innerHTML = '<p class="admin-empty-msg">لا يوجد منتجات بعد</p>';
+                return;
+            }
+            PRODUCTS.forEach(p => {
+                const row = document.createElement('div');
+                row.className = 'admin-product-row';
+                row.innerHTML = `
+                    <img src="${p.images[0] || ''}" alt="${p.name}" onerror="this.style.visibility='hidden'">
+                    <div class="admin-product-info">
+                        <div class="name">${p.name}</div>
+                        <div class="sub">${p.price} EGP · ${p.category === 'tote' ? 'Tote Bag' : 'Laptop Bag'}</div>
+                    </div>
+                    <div class="admin-stock-controls">
+                        <button class="admin-stock-minus">−</button>
+                        <input type="number" class="admin-stock-input" value="${p.stock}" min="0">
+                        <button class="admin-stock-plus">+</button>
+                    </div>
+                    <div class="admin-row-actions">
+                        <button class="admin-edit-btn">Edit</button>
+                        <button class="admin-delete-btn">Delete</button>
+                    </div>
+                `;
+
+                const stockInput = row.querySelector('.admin-stock-input');
+                row.querySelector('.admin-stock-minus').onclick = () => {
+                    const v = Math.max(0, parseInt(stockInput.value || 0) - 1);
+                    stockInput.value = v;
+                    stockUpdate(p.id, v);
+                };
+                row.querySelector('.admin-stock-plus').onclick = () => {
+                    const v = parseInt(stockInput.value || 0) + 1;
+                    stockInput.value = v;
+                    stockUpdate(p.id, v);
+                };
+                stockInput.onchange = () => {
+                    const v = Math.max(0, parseInt(stockInput.value || 0));
+                    stockInput.value = v;
+                    stockUpdate(p.id, v);
+                };
+
+                row.querySelector('.admin-edit-btn').onclick = () => fillAdminFormForEdit(p);
+                row.querySelector('.admin-delete-btn').onclick = () => {
+                    if (confirm(`متأكدة إنك عايزة تمسحي "${p.name}"؟`)) {
+                        deleteProduct(p.id);
+                    }
+                };
+
+                adminProductsListEl.appendChild(row);
             });
         }
 
         // ===== INIT =====
         function init() {
-            // Render once immediately with initialStock as fallback (instant UI),
-            // Firebase listener will correct it moments later.
-            PRODUCTS.forEach(p => { liveStock[p.id] = p.initialStock; });
-            renderAllGrids();
-
-            seedInitialStockIfNeeded();
-            listenToStock();
-
-            // Open product page directly if URL has a hash on load
-            const hash = window.location.hash;
-            if (hash.startsWith('#product-')) {
-                const id = hash.replace('#product-', '');
-                if (PRODUCTS.some(p => p.id === id)) {
-                    openProductPage(id, false);
-                }
+            if (!FIREBASE_CONFIGURED) {
+                const banner = document.getElementById('offline-banner');
+                banner.style.display = 'block';
+                document.querySelector('header').style.top = banner.offsetHeight + 'px';
+                document.body.style.paddingTop = '0';
+                const styleTag = document.createElement('style');
+                styleTag.textContent = `
+                    header { top: 30px !important; }
+                    .mobile-menu { top: 94px !important; }
+                    @media (max-width:768px){ .mobile-menu { top: 86px !important; } }
+                `;
+                document.head.appendChild(styleTag);
             }
+
+            seedProductsIfNeeded();
+            listenToProducts();
+
+            // Routing on load
+            const hash = window.location.hash;
+            if (hash === '#admin') {
+                openAdminPage(false);
+            }
+            // #product-xxx routing is handled inside listenToProducts()
+            // once PRODUCTS data actually arrives from Firebase.
         }
 
         init();
     </script>
-  
 
 </body>
 </html>
